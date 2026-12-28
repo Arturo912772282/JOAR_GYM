@@ -403,13 +403,13 @@
                     </button>
                 </div>
 
-                <!-- PASO 3: Pago exitoso -->
+                <!-- PASO 3: Confirmación -->
                 <div id="modalConfirmation" class="hidden p-5 text-center space-y-4">
                     <div class="w-12 h-12 mx-auto rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-xl font-black">
                         ✓
                     </div>
                     <div>
-                        <h4 class="text-base font-black text-white">Pago exitoso</h4>
+                        <h4 id="confirmationTitle" class="text-base font-black text-white">Pago exitoso</h4>
                         <p id="confirmationText" class="text-sm text-zinc-300 mt-1.5"></p>
                     </div>
                     <button
@@ -580,9 +580,13 @@
 
         function confirmPaymentSuccess() {
             hideAllSteps();
-            document.getElementById('modalStepLabel').textContent = 'Comprobante';
+            const isBank = selectedMethodName === 'Banco Pichincha';
+            document.getElementById('modalStepLabel').textContent = isBank ? 'Cuenta copiada' : 'Comprobante';
+            document.getElementById('confirmationTitle').textContent = isBank
+                ? 'Número de cuenta copiado exitosamente'
+                : 'Pago exitoso';
             document.getElementById('confirmationText').textContent =
-                `${registeredUser.name} (${registeredUser.phone}) · ${selectedPlan.name} (${selectedPlan.price}) mediante ${selectedMethodName}.`;
+                `${registeredUser.name} · ${registeredUser.phone} · monto ${selectedPlan.price} mediante ${selectedMethodName}.`;
             document.getElementById('modalConfirmation').classList.remove('hidden');
         }
 
