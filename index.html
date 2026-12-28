@@ -329,7 +329,7 @@
                         </button>
                     </div>
 
-                    <!-- Banco Pichincha: solo tarjetita + Copiar + mensajito -->
+                    <!-- Banco Pichincha: tarjetita + Copiar + mensajito -->
                     <div id="templateBank" class="hidden space-y-3">
                         <div class="flex items-stretch gap-2.5">
                             <div class="flex-1 rounded-xl overflow-hidden bg-gradient-to-br from-[#ffdd00] via-[#ffdd00] to-[#f4c400] p-3 flex items-center gap-2.5 text-zinc-950 shadow">
@@ -386,11 +386,11 @@
                         </a>
                     </div>
 
-                    <!-- Comprobante + WhatsApp (sin pedir número) -->
+                    <!-- Comprobante + WhatsApp (enlace directo sin interceptar) -->
                     <div id="templateWhatsapp" class="hidden bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-center space-y-2.5">
                         <p class="text-xs font-bold text-white">Enviar comprobante por WhatsApp</p>
                         <p class="text-[11px] text-zinc-400">
-                            Se abrirá el chat con la persona que recibe el comprobante.
+                            Se abrirá el chat con el receptor configurado con tu mensaje listo.
                         </p>
                         <a id="whatsappReceiverLink" href="#" target="_blank" rel="noopener noreferrer"
                             class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-zinc-950 text-xs font-black transition-colors">
@@ -547,17 +547,19 @@
 
         function getWhatsappReceiverUrl() {
             const cleanDigits = WHATSAPP_RECEIVER_PHONE.replace(/\D/g, '');
+            const userName = registeredUser?.name || '';
+            const userPhone = registeredUser?.phone || '';
+            const planName = selectedPlan?.name || '';
             const msg = encodeURIComponent(
-                `Hola JOAR GYM, soy ${registeredUser.name} (${registeredUser.phone}). Adjunto comprobante de ${selectedPlan.name}.`
+                `Hola JOAR GYM, soy ${userName} (${userPhone}). Adjunto comprobante de ${planName}.`
             );
-            return cleanDigits ? `https://wa.me/${cleanDigits}?text=${msg}` : `https://wa.me/?text=${msg}`;
+            return cleanDigits
+                ? `https://wa.me/${cleanDigits}?text=${msg}`
+                : `https://wa.me/?text=${msg}`;
         }
 
         function openWhatsappReceiverDirect() {
             selectedMethodName = 'Comprobante + WhatsApp';
-            const url = getWhatsappReceiverUrl();
-            document.getElementById('whatsappReceiverLink').href = url;
-            window.open(url, '_blank', 'noopener,noreferrer');
             openPaymentTemplate('Comprobante + WhatsApp');
         }
 
@@ -578,7 +580,10 @@
                 document.getElementById('deunaAppLink').href = getAppIntentHref('deuna');
             } else {
                 document.getElementById('templateWhatsapp').classList.remove('hidden');
-                document.getElementById('whatsappReceiverLink').href = getWhatsappReceiverUrl();
+                const link = document.getElementById('whatsappReceiverLink');
+                link.href = getWhatsappReceiverUrl();
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
             }
 
             document.getElementById('modalPaymentDetails').classList.remove('hidden');
