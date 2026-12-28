@@ -169,7 +169,7 @@
 
                 <button
                     type="button"
-                    onclick="openCheckout('Métodos de pago', '$')"
+                    onclick="openCheckout('Métodos de pago', '')"
                     class="w-full sm:w-auto sm:px-10 py-3 rounded-xl bg-joar-yellow hover:bg-joar-yellowHover text-zinc-950 font-black text-sm sm:text-base active:scale-[0.98] transition-all">
                     Continuar con el pago
                 </button>
@@ -301,7 +301,7 @@
                     <p id="modalStepLabel" class="text-[11px] font-bold uppercase tracking-wider text-joar-yellow">Registro de usuario</p>
                     <h3 id="modalPlanName" class="text-lg font-black text-white mt-0.5">Métodos de pago</h3>
                 </div>
-                <span id="modalPlanPrice" class="text-2xl font-black text-joar-yellow">$</span>
+                <span id="modalPlanPrice" class="text-2xl font-black text-joar-yellow"></span>
             </div>
 
             <div class="overflow-y-auto">
@@ -400,7 +400,7 @@
                                 <div class="leading-none">
                                     <span class="block text-[13px] font-black tracking-tight">BANCO</span>
                                     <span class="block text-[13px] font-black tracking-tight mt-0.5">PICHINCHA</span>
-                                    <span class="block text-[16px] font-black tracking-tight mt-1">0000000000</span>
+                                    <span class="block text-[16px] font-black tracking-tight mt-1">000000000</span>
                                 </div>
                             </div>
 
@@ -462,7 +462,7 @@
                     </div>
                     <div>
                         <h4 id="confirmationTitle" class="text-base font-black text-white">Pago exitoso</h4>
-                        <p id="confirmationText" class="text-sm text-zinc-300 mt-1.5"></p>
+                        <div id="confirmationText" class="text-sm text-zinc-300 mt-2 space-y-1 text-left bg-zinc-950 border border-zinc-800 rounded-xl p-3.5"></div>
                     </div>
                     <button
                         type="button"
@@ -649,8 +649,11 @@
             document.getElementById('confirmationTitle').textContent = isBank
                 ? 'Copiado exitosamente'
                 : 'Pago exitoso';
-            document.getElementById('confirmationText').textContent =
-                `Usuario: ${registeredUser.name} · Número telefónico: ${registeredUser.phone} · Monto: ${selectedPlan.price} · Banco: ${selectedMethodName}.`;
+            document.getElementById('confirmationText').innerHTML = `
+                <p><span class="font-bold text-white">USUARIO :</span> ${registeredUser.name}</p>
+                <p><span class="font-bold text-white">NUMERO TELF :</span> ${registeredUser.phone}</p>
+                <p><span class="font-bold text-white">BANCO :</span> ${selectedMethodName}</p>
+            `;
             document.getElementById('modalConfirmation').classList.remove('hidden');
         }
 
