@@ -1,1 +1,0 @@
-# JOAR_GYM
