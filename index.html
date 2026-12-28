@@ -169,7 +169,7 @@
 
                 <button
                     type="button"
-                    onclick="openCheckout('Membresía', '$')"
+                    onclick="openCheckout('Métodos de pago', '$')"
                     class="w-full sm:w-auto sm:px-10 py-3 rounded-xl bg-joar-yellow hover:bg-joar-yellowHover text-zinc-950 font-black text-sm sm:text-base active:scale-[0.98] transition-all">
                     Continuar con el pago
                 </button>
@@ -196,7 +196,7 @@
                     </div>
 
                     <div class="py-2.5 flex items-start justify-between gap-4">
-                        <span class="font-semibold text-orange">martes</span>
+                        <span class="font-semibold text-amber-300">martes</span>
                         <div class="text-right text-zinc-300 leading-snug">
                             <span class="block">6AM a 12PM</span>
                             <span class="block">2PM a 9PM</span>
@@ -204,7 +204,7 @@
                     </div>
 
                     <div class="py-2.5 flex items-start justify-between gap-4">
-                        <span class="font-semibold text-orange">miércoles</span>
+                        <span class="font-semibold text-amber-300">miércoles</span>
                         <div class="text-right text-zinc-300 leading-snug">
                             <span class="block">6AM a 12PM</span>
                             <span class="block">2PM a 9PM</span>
@@ -212,7 +212,7 @@
                     </div>
 
                     <div class="py-2.5 flex items-start justify-between gap-4">
-                        <span class="font-semibold text-orange">jueves</span>
+                        <span class="font-semibold text-amber-300">jueves</span>
                         <div class="text-right text-zinc-300 leading-snug">
                             <span class="block">6AM a 12PM</span>
                             <span class="block">2PM a 9PM</span>
@@ -221,7 +221,7 @@
 
                     <div class="py-2.5 flex items-start justify-between gap-4">
                         <div class="leading-snug">
-                            <span class="block font-semibold text-orange">viernes</span>
+                            <span class="block font-semibold text-amber-300">viernes</span>
                         </div>
                         <div class="text-right text-zinc-300 leading-snug">
                             <span class="block">6AM a 12PM</span>
@@ -230,12 +230,12 @@
                     </div>
 
                     <div class="py-2.5 flex items-center justify-between gap-4">
-                        <span class="font-semibold text-orange">sábado</span>
+                        <span class="font-semibold text-amber-300">sábado</span>
                         <span class="text-zinc-300">7AM a 12PM</span>
                     </div>
 
                     <div class="py-2.5 flex items-center justify-between gap-4">
-                        <span class="font-semibold text-red">domingo</span>
+                        <span class="font-semibold text-rose-300">domingo</span>
                         <span class="text-xs font-bold uppercase tracking-wider text-rose-300 bg-rose-500/10 border border-rose-500/30 px-2.5 py-0.5 rounded-full">
                             Cerrado
                         </span>
@@ -400,14 +400,14 @@
                                 <div class="leading-none">
                                     <span class="block text-[13px] font-black tracking-tight">BANCO</span>
                                     <span class="block text-[13px] font-black tracking-tight mt-0.5">PICHINCHA</span>
-                                    <span class="block text-[20px] font-black tracking-tight mt-0.5">12345678910</span>
+                                    <span class="block text-[16px] font-black tracking-tight mt-1">12345678910</span>
                                 </div>
                             </div>
 
                             <button
                                 id="copyBankCardBtn"
                                 type="button"
-                                onclick="copyConfiguredAccount(12345678910)"
+                                onclick="copyConfiguredAccount()"
                                 class="w-20 shrink-0 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 flex flex-col items-center justify-center gap-1 text-white transition-colors active:scale-[0.97]">
                                 <span id="copyBankCardLabel" class="text-xs font-extrabold">Copiar</span>
                             </button>
@@ -477,7 +477,7 @@
 
     <script>
         // Configura aquí tus datos reales cuando los tengas:
-        const PICHINCHA_ACCOUNT_NUMBER = '';
+        const PICHINCHA_ACCOUNT_NUMBER = '12345678910';
         const WHATSAPP_RECEIVER_PHONE = '593990192210';
         const GYM_LOCATION_URL = 'https://maps.app.goo.gl/JC6ApviN34uKTVtn9';
 
