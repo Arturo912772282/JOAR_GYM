@@ -308,7 +308,7 @@
                         </svg>
                         <div class="leading-tight">
                             <span class="block font-bold text-sm text-white">Comprobante + WhatsApp</span>
-                            <span class="block text-[11px] text-emerald-400">Abrir chat directo del receptor</span>
+                            <span class="block text-[11px] text-emerald-400">Abrir chat directo del número</span>
                         </div>
                     </button>
 
@@ -386,13 +386,10 @@
                         </a>
                     </div>
 
-                    <!-- Comprobante + WhatsApp (enlace directo sin interceptar) -->
+                    <!-- Comprobante + WhatsApp: abre directo el chat del número -->
                     <div id="templateWhatsapp" class="hidden bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-center space-y-2.5">
-                        <p class="text-xs font-bold text-white">Enviar comprobante por WhatsApp</p>
-                        <p class="text-[11px] text-zinc-400">
-                            Se abrirá el chat con el receptor configurado con tu mensaje listo.
-                        </p>
-                        <a id="whatsappReceiverLink" href="#" target="_blank" rel="noopener noreferrer"
+                        <p class="text-xs font-bold text-white">Enviar comprobante</p>
+                        <a id="whatsappReceiverLink" href="https://wa.me/593990192210" target="_blank" rel="noopener noreferrer"
                             class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-zinc-950 text-xs font-black transition-colors">
                             Abrir chat de WhatsApp
                         </a>
@@ -547,15 +544,7 @@
 
         function getWhatsappReceiverUrl() {
             const cleanDigits = WHATSAPP_RECEIVER_PHONE.replace(/\D/g, '');
-            const userName = registeredUser?.name || '';
-            const userPhone = registeredUser?.phone || '';
-            const planName = selectedPlan?.name || '';
-            const msg = encodeURIComponent(
-                `Hola JOAR GYM, soy ${userName} (${userPhone}). Adjunto comprobante de ${planName}.`
-            );
-            return cleanDigits
-                ? `https://wa.me/${cleanDigits}?text=${msg}`
-                : `https://wa.me/?text=${msg}`;
+            return cleanDigits ? `https://wa.me/${cleanDigits}` : 'https://wa.me/';
         }
 
         function openWhatsappReceiverDirect() {
