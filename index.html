@@ -283,7 +283,7 @@
                         </svg>
                         <div class="leading-tight">
                             <span class="block font-bold text-sm text-white">Banco Pichincha</span>
-                            <span class="block text-[11px] text-pichincha-yellow">Tarjeta, copiar y banca móvil</span>
+                            <span class="block text-[11px] text-pichincha-yellow">Tarjeta y copiar cuenta</span>
                         </div>
                     </button>
 
@@ -329,7 +329,7 @@
                         </button>
                     </div>
 
-                    <!-- Banco Pichincha: solo tarjetita + Copiar + Abrir banca móvil -->
+                    <!-- Banco Pichincha: solo tarjetita + Copiar + mensajito -->
                     <div id="templateBank" class="hidden space-y-3">
                         <div class="flex items-stretch gap-2.5">
                             <div class="flex-1 rounded-xl overflow-hidden bg-gradient-to-br from-[#ffdd00] via-[#ffdd00] to-[#f4c400] p-3 flex items-center gap-2.5 text-zinc-950 shadow">
@@ -352,16 +352,9 @@
                             </button>
                         </div>
 
-                        <p id="bankCopyFeedback" class="text-[11px] text-zinc-400 text-center">
-                            Copia la cuenta y abre la app de Banco Pichincha.
+                        <p id="bankCopyFeedback" class="text-xs text-zinc-300 text-center">
+                            Diríjase a su banca móvil y pegue el número de cuenta.
                         </p>
-
-                        <a id="pichinchaAppLink"
-                            href="pichincha://"
-                            onclick="return handlePichinchaAppClick()"
-                            class="block w-full py-2.5 px-3 rounded-xl bg-[#ffdd00] hover:bg-yellow-300 text-zinc-950 text-xs font-black text-center transition-colors">
-                            Abrir banca móvil
-                        </a>
                     </div>
 
                     <!-- deuna! / QR -->
@@ -436,7 +429,7 @@
     <script>
         // Configura aquí tus datos reales cuando los tengas:
         const PICHINCHA_ACCOUNT_NUMBER = '';
-        const WHATSAPP_RECEIVER_PHONE = ''; // Ej. '593999999999' (código de país + número, sin + ni espacios)
+        const WHATSAPP_RECEIVER_PHONE = '593990192210';
 
         let selectedPlan = { name: '', price: '' };
         let selectedMethodName = '';
@@ -524,17 +517,17 @@
             const account = PICHINCHA_ACCOUNT_NUMBER.trim();
 
             if (!account) {
-                feedback.textContent = 'Aún no hay número de cuenta configurado en el código.';
+                feedback.textContent = 'Aún no hay cuenta configurada. Diríjase a su banca móvil.';
                 return;
             }
 
             if (navigator.clipboard?.writeText) {
                 navigator.clipboard.writeText(account).then(() => {
                     label.textContent = 'Copiado';
-                    feedback.textContent = 'Cuenta copiada. Pégalo en la app.';
+                    feedback.textContent = 'Cuenta copiada. Diríjase a su banca móvil y péguela.';
                     setTimeout(() => { label.textContent = 'Copiar'; }, 1400);
                 }).catch(() => {
-                    feedback.textContent = 'No se pudo copiar automáticamente.';
+                    feedback.textContent = 'No se pudo copiar automáticamente. Diríjase a su banca móvil.';
                 });
             }
         }
@@ -545,12 +538,6 @@
                 return `intent://#Intent;scheme=${scheme};end`;
             }
             return `${scheme}://`;
-        }
-
-        function handlePichinchaAppClick() {
-            copyConfiguredAccount();
-            document.getElementById('pichinchaAppLink').href = getAppIntentHref('pichincha');
-            return true;
         }
 
         function handleDeunaAppClick() {
@@ -586,7 +573,6 @@
 
             if (method === 'Banco Pichincha') {
                 document.getElementById('templateBank').classList.remove('hidden');
-                document.getElementById('pichinchaAppLink').href = getAppIntentHref('pichincha');
             } else if (method === 'deuna! / QR') {
                 document.getElementById('templateDeuna').classList.remove('hidden');
                 document.getElementById('deunaAppLink').href = getAppIntentHref('deuna');
